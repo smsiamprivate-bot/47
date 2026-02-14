@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secret Mission ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: black;
+            color: white;
+            overflow: hidden;
+        }
+
+        #loginBox {
+            margin-top: 150px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        #mainContent {
+            display: none;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            height: 100vh;
+        }
+
+        #yesBtn {
+            background: white;
+            color: #ff4b2b;
+            margin: 20px;
+        }
+
+        #noBtn {
+            background: #222;
+            color: white;
+            position: absolute;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginBox">
+    <h1>🔐 Secret Mission Access</h1>
+    <p>Enter Password:</p>
+    <input type="password" id="password">
+    <br>
+    <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="mainContent">
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c6f1c5b41.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1 style="margin-top:100px;">Jaan, Will You Be My Valentine? 💖</h1>
+    <p>You are my forever happiness ✨</p>
+
+    <button onclick="playMusic()">Play Music 🎶</button>
+    <br>
+    <button id="yesBtn" onclick="yesClick()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<script>
+    function checkPassword() {
+        var pass = document.getElementById("password").value;
+        if(pass === "oct05") {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+            document.body.style.background = "none";
+        } else {
+            alert("Wrong Password 😜");
+        }
+    }
+
+    function playMusic() {
+        document.getElementById("bgMusic").play();
+    }
+
+    function yesClick() {
+        document.body.innerHTML = 
+        <h1 style="margin-top:150px;">Mission Successful ❤️🥰</h1>
+        <p>Forever Yours,</p>
+        <h2>AGENT 47 💣❤️</h2>
+        ;
+    }
+
+    function moveNo() {
+        var x = Math.random() * (window.innerWidth - 100);
+        var y = Math.random() * (window.innerHeight - 50);
+        var noBtn = document.getElementById('noBtn');
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
